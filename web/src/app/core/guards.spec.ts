@@ -1,6 +1,12 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router, UrlSegment, UrlTree } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  provideRouter,
+  Router,
+  RouterStateSnapshot,
+  UrlTree,
+} from '@angular/router';
 import { adminGuard, authGuard, guestGuard, verifiedGuard } from './guards';
 import { Session } from './session';
 
@@ -20,11 +26,7 @@ describe('route guards', () => {
 
   const run = (guard: typeof authGuard, path = 'projects/website') =>
     TestBed.runInInjectionContext(() =>
-      guard(
-        {},
-        path.split('/').map((p) => new UrlSegment(p, {})),
-        {} as never,
-      ),
+      guard({} as ActivatedRouteSnapshot, { url: '/' + path } as RouterStateSnapshot),
     ) as boolean | UrlTree;
 
   const url = (result: boolean | UrlTree) => TestBed.inject(Router).serializeUrl(result as UrlTree);
@@ -55,5 +57,38 @@ describe('route guards', () => {
     expect(run(guestGuard)).toBe(true);
     user.set({ id: 1 });
     expect(url(run(guestGuard))).toBe('/dashboard');
+  });
+});
+
+describe('route table', () => {
+  it('lets a signed-in, verified user reach /dashboard without a redirect loop', async () => {
+    const { routes } = await import('../app.routes');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        {
+          provide: Session,
+          useValue: {
+            user: signal({ id: 1 }),
+            verified: signal(true),
+            isAdmin: signal(false),
+            loaded: signal(true),
+            appName: signal('Shipyard'),
+            unread: signal(0),
+            preferences: signal(null),
+            features: signal({}),
+            feature: () => false,
+            refresh: () => Promise.resolve(),
+          },
+        },
+      ],
+    });
+    const router = TestBed.inject(Router);
+
+    const navigated = await router.navigateByUrl('/dashboard');
+
+    expect(navigated).toBe(true);
+    expect(router.url).toBe('/dashboard');
   });
 });

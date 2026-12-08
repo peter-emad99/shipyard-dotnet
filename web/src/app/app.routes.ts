@@ -18,7 +18,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        canMatch: [guestGuard],
+        canActivate: [guestGuard],
         children: [
           {
             path: 'login',
@@ -46,7 +46,7 @@ export const routes: Routes = [
       },
       {
         path: 'verify-email',
-        canMatch: [authGuard],
+        canActivate: [authGuard],
         children: [
           {
             path: '',
@@ -64,12 +64,12 @@ export const routes: Routes = [
   },
   {
     path: '',
-    canMatch: [authGuard],
+    canActivate: [authGuard],
     loadComponent: () => import('./layouts/app-layout').then((m) => m.AppLayout),
     children: [
       {
         path: '',
-        canMatch: [verifiedGuard],
+        canActivate: [verifiedGuard],
         children: [
           {
             path: 'dashboard',
