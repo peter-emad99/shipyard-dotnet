@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shipyard.Api/Shipyard.Api.csproj" />
+    <Project Path="src/Shipyard.AppHost/Shipyard.AppHost.csproj" />
+    <Project Path="src/Shipyard.ServiceDefaults/Shipyard.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Shipyard.Api.Tests/Shipyard.Api.Tests.csproj" />
+  </Folder>
+</Solution>

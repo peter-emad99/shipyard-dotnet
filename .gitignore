@@ -1,0 +1,26 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+artifacts/
+
+# Node / Angular
+node_modules/
+web/dist/
+web/.angular/
+web/coverage/
+
+# OS / editors
+.DS_Store
+.idea/
+*.swp
+
+# Local secrets & data
+*.env
+!.env.example
+appsettings.Local.json
+storage/
