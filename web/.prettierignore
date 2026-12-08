@@ -1,4 +1,3 @@
 src/app/core/api/generated/
-libs/
 dist/
 .angular/

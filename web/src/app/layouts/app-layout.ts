@@ -1,12 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -25,9 +18,18 @@ import {
   lucideSettings,
   lucideShield,
   lucideToggleRight,
+  lucideX,
 } from '@ng-icons/lucide';
-import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmSheet, HlmSheetImports } from '@spartan-ng/helm/sheet';
+import { Button } from '@ui-sdk/angular/button';
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@ui-sdk/angular/drawer';
 import { Api } from '../core/api';
 import { logoutRequest } from '../core/api/generated/@angular/common.gen';
 import { RecentProjects } from '../core/recent-projects';
@@ -47,7 +49,7 @@ interface NavItem {
 
 /**
  * The signed-in shell (reference: layouts/AppLayout.tsx): an inset sidebar that collapses with ⌘B,
- * a sheet on mobile, workspace + admin navigation, recent projects and the user card.
+ * a ui-sdk drawer on mobile, workspace + admin navigation, recent projects and the user card.
  */
 @Component({
   selector: 'app-layout',
@@ -57,8 +59,14 @@ interface NavItem {
     RouterLink,
     RouterLinkActive,
     NgIcon,
-    HlmButton,
-    HlmSheetImports,
+    Button,
+    Drawer,
+    DrawerBackdrop,
+    DrawerClose,
+    DrawerContent,
+    DrawerDescription,
+    DrawerTitle,
+    DrawerTrigger,
     AppAvatar,
     AppBrand,
   ],
@@ -77,6 +85,7 @@ interface NavItem {
       lucideSettings,
       lucideShield,
       lucideToggleRight,
+      lucideX,
     }),
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -109,35 +118,42 @@ interface NavItem {
             class="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 lg:px-6"
           >
             <div class="flex min-w-0 items-center gap-2">
-              <hlm-sheet side="left" #sheet="hlmSheet">
+              <ng-container uiDrawer side="left" [(open)]="navOpen">
                 <button
-                  hlmSheetTrigger
-                  hlmBtn
-                  variant="ghost"
-                  size="icon-sm"
+                  uiDrawerTrigger
+                  uiButton
+                  data-variant="ghost"
+                  data-size="icon-sm"
                   class="-ml-1 lg:hidden"
                   aria-label="Open navigation"
                 >
                   <ng-icon name="lucideMenu" size="16" />
                 </button>
-                <hlm-sheet-content
-                  *hlmSheetPortal="let ctx"
-                  class="w-72 gap-0 bg-sidebar p-0 sm:max-w-72"
-                >
-                  <hlm-sheet-header class="border-b px-4 py-3.5 pr-12">
-                    <h2 hlmSheetTitle><app-brand /></h2>
-                    <p hlmSheetDescription class="sr-only">Main navigation</p>
-                  </hlm-sheet-header>
+                <div *uiDrawerBackdrop></div>
+                <div *uiDrawerContent class="w-72 max-w-[85vw] bg-sidebar">
+                  <div class="flex items-center justify-between gap-2 border-b px-4 py-3">
+                    <h2 uiDrawerTitle><app-brand /></h2>
+                    <p uiDrawerDescription class="sr-only">Main navigation</p>
+                    <button
+                      uiDrawerClose
+                      uiButton
+                      data-variant="ghost"
+                      data-size="icon-sm"
+                      aria-label="Close navigation"
+                    >
+                      <ng-icon name="lucideX" size="16" />
+                    </button>
+                  </div>
                   <div class="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-3">
                     <ng-container *ngTemplateOutlet="sidebarBody" />
                   </div>
-                </hlm-sheet-content>
-              </hlm-sheet>
+                </div>
+              </ng-container>
 
               <button
-                hlmBtn
-                variant="ghost"
-                size="icon-sm"
+                uiButton
+                data-variant="ghost"
+                data-size="icon-sm"
                 class="-ml-1 hidden lg:inline-flex"
                 (click)="toggleSidebar()"
                 [attr.aria-label]="sidebarOpen() ? 'Collapse sidebar' : 'Expand sidebar'"
@@ -268,7 +284,8 @@ export class AppLayout {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
 
-  private readonly mobileSheet = viewChild<HlmSheet>('sheet');
+  /** Mobile navigation drawer; closed on every navigation. */
+  protected readonly navOpen = signal(false);
   protected readonly sidebarOpen = signal(readSidebar());
   protected readonly badgeClass =
     'rounded-[var(--r-token)] bg-[var(--brand-tint)] px-1.5 py-0.5 font-mono text-[11px] leading-none text-[var(--brand)] tabular-nums';
@@ -297,7 +314,7 @@ export class AppLayout {
         takeUntilDestroyed(),
       )
       .subscribe(() => {
-        this.mobileSheet()?.close();
+        this.navOpen.set(false);
         void this.session.refresh().catch(() => undefined);
       });
   }

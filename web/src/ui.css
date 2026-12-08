@@ -1,0 +1,364 @@
+/*
+ * Shipyard skin for ui-sdk (@ui-sdk/angular). The parts are unstyled directives; each one carries a
+ * `data-slot` plus state attributes (data-open, data-checked, data-highlighted, …), so the whole kit is
+ * styled here, once, from the design tokens in styles.css. Templates pick a look with attributes:
+ *
+ *   <button uiButton data-variant="outline" data-size="sm">…</button>
+ *
+ * Button variants: default (solid brand), outline, secondary, ghost, destructive, link.
+ * Button sizes: default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg.
+ * Utilities still win over these rules (they sit in the components layer), so a `class` can adjust one use.
+ */
+@layer components {
+  /* ── Button ───────────────────────────────────────────────────────────── */
+  [data-slot='button'],
+  [data-slot='toast-action'] {
+    @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent bg-primary bg-clip-padding px-2.5 text-sm font-medium whitespace-nowrap text-primary-foreground transition-[background-color,color,border-color,box-shadow,opacity] outline-none select-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px;
+  }
+  [data-slot='button'] ng-icon {
+    @apply pointer-events-none shrink-0;
+  }
+  [data-slot='button']:is([data-disabled], [data-pending]) {
+    @apply pointer-events-none opacity-50;
+  }
+  [data-slot='button'][data-pending] {
+    @apply cursor-progress;
+  }
+
+  [data-slot='button'][data-variant='outline'] {
+    @apply border-border bg-background text-foreground shadow-xs hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/50;
+  }
+  [data-slot='button'][data-variant='secondary'] {
+    @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)];
+  }
+  [data-slot='button'][data-variant='ghost'] {
+    @apply bg-transparent text-foreground hover:bg-muted aria-expanded:bg-muted dark:hover:bg-muted/50;
+  }
+  [data-slot='button'][data-variant='destructive'] {
+    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30;
+  }
+  [data-slot='button'][data-variant='link'] {
+    @apply h-auto bg-transparent px-0 text-primary underline-offset-4 hover:bg-transparent hover:underline;
+  }
+
+  [data-slot='button'][data-size='xs'] {
+    @apply h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs;
+  }
+  [data-slot='button'][data-size='sm'] {
+    @apply h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-2.5;
+  }
+  [data-slot='button'][data-size='lg'] {
+    @apply h-10 px-3;
+  }
+  [data-slot='button'][data-size='icon'] {
+    @apply size-9 px-0;
+  }
+  [data-slot='button'][data-size='icon-xs'] {
+    @apply size-6 rounded-[min(var(--radius-md),8px)] px-0;
+  }
+  [data-slot='button'][data-size='icon-sm'] {
+    @apply size-8 rounded-[min(var(--radius-md),10px)] px-0;
+  }
+  [data-slot='button'][data-size='icon-lg'] {
+    @apply size-10 px-0;
+  }
+
+  /* ── Text fields ──────────────────────────────────────────────────────── */
+  [data-slot='input'],
+  [data-slot='textarea'] {
+    @apply w-full min-w-0 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow,border-color] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30;
+  }
+  [data-slot='input'] {
+    @apply h-9 file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground;
+  }
+  [data-slot='textarea'] {
+    @apply field-sizing-content min-h-16 py-2;
+  }
+  :is([data-slot='input'], [data-slot='textarea']):is([data-disabled], :disabled) {
+    @apply pointer-events-none cursor-not-allowed opacity-50;
+  }
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='checkbox'],
+    [data-slot='switch'],
+    [data-slot='select-trigger']
+  ):is([aria-invalid='true'], [data-invalid]) {
+    @apply border-destructive ring-3 ring-destructive/20 dark:border-destructive/50 dark:ring-destructive/40;
+  }
+
+  /* ── Label / Field ────────────────────────────────────────────────────── */
+  [data-slot='label'],
+  [data-slot='field-label'] {
+    @apply flex items-center gap-2 text-sm leading-none font-medium select-none data-disabled:pointer-events-none data-disabled:opacity-50;
+  }
+  [data-slot='field'] {
+    @apply grid gap-2;
+  }
+  [data-slot='field-description'] {
+    @apply text-xs text-muted-foreground;
+  }
+  [data-slot='field-error'] {
+    @apply text-sm text-[var(--status-danger)];
+  }
+
+  /* ── Checkbox / Switch ────────────────────────────────────────────────── */
+  [data-slot='checkbox'] {
+    @apply flex size-4 shrink-0 cursor-default items-center justify-center rounded-[4px] border border-input p-0 text-primary-foreground shadow-xs transition-shadow outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30;
+  }
+  [data-slot='checkbox']:is([data-checked], [data-indeterminate]) {
+    @apply border-primary bg-primary dark:bg-primary;
+  }
+  [data-slot='checkbox'][data-disabled] {
+    @apply cursor-not-allowed opacity-50;
+  }
+  [data-slot='checkbox-indicator'] {
+    @apply grid place-content-center text-current;
+  }
+
+  [data-slot='switch'] {
+    @apply inline-flex h-[18.4px] w-8 shrink-0 cursor-default items-center rounded-full border border-transparent bg-input p-0 shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-checked:bg-primary dark:bg-input/80;
+  }
+  [data-slot='switch'][data-disabled] {
+    @apply cursor-not-allowed opacity-50;
+  }
+  [data-slot='switch-thumb'] {
+    @apply pointer-events-none block size-4 rounded-full bg-background ring-0 transition-transform data-checked:translate-x-[calc(100%-2px)] rtl:data-checked:-translate-x-[calc(100%-2px)] dark:bg-foreground dark:data-checked:bg-primary-foreground;
+  }
+
+  /* ── Toggle ───────────────────────────────────────────────────────────── */
+  [data-slot='toggle'] {
+    @apply inline-flex h-8 min-w-8 cursor-pointer items-center justify-center gap-1 rounded-md border border-transparent bg-transparent px-2 text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-pressed:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50;
+  }
+  [data-slot='toggle'][data-variant='outline'] {
+    @apply border-input shadow-xs;
+  }
+  [data-slot='toggle-group'] {
+    @apply inline-flex w-fit items-center gap-0.5 rounded-md;
+  }
+
+  /* ── Popup surfaces ───────────────────────────────────────────────────── */
+  :is(
+    [data-slot='popover-content'],
+    [data-slot='menu-content'],
+    [data-slot='select-content'],
+    [data-slot='tooltip-content'],
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content']
+  ) {
+    @apply origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-[var(--ease-out)] data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0 motion-reduce:transition-none;
+  }
+
+  [data-slot='popover-content'] {
+    @apply w-72 rounded-[var(--r-card)] border border-border bg-popover p-4 text-sm text-popover-foreground shadow-md outline-none;
+  }
+  [data-slot='popover-title'] {
+    @apply font-medium;
+  }
+  [data-slot='popover-description'] {
+    @apply text-muted-foreground;
+  }
+
+  [data-slot='tooltip-content'] {
+    @apply max-w-xs rounded-md bg-foreground px-2 py-1 text-xs text-balance text-background;
+  }
+
+  [data-slot='menu-content'],
+  [data-slot='select-content'] {
+    @apply max-h-(--available-height) min-w-32 overflow-y-auto rounded-[var(--r-control)] border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none;
+  }
+  [data-slot='select-content'] {
+    @apply min-w-(--anchor-width);
+  }
+  :is(
+    [data-slot='menu-item'],
+    [data-slot='menu-checkbox-item'],
+    [data-slot='menu-radio-item'],
+    [data-slot='menu-sub-trigger'],
+    [data-slot='select-item']
+  ) {
+    @apply relative flex w-full cursor-default items-center gap-2 rounded-[var(--r-token)] px-2 py-1.5 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground;
+  }
+  :is(
+      [data-slot='menu-item'],
+      [data-slot='menu-checkbox-item'],
+      [data-slot='menu-radio-item'],
+      [data-slot='select-item']
+    )
+    ng-icon {
+    @apply pointer-events-none shrink-0 text-muted-foreground;
+  }
+  [data-slot='menu-item'][data-variant='destructive'] {
+    @apply text-destructive data-highlighted:bg-destructive/10 data-highlighted:text-destructive;
+  }
+  :is([data-slot='menu-item-indicator'], [data-slot='select-item-indicator']) {
+    @apply ml-auto inline-flex size-4 items-center justify-center;
+  }
+  :is([data-slot='menu-group-label'], [data-slot='select-group-label']) {
+    @apply px-2 py-1.5 text-xs font-medium text-muted-foreground;
+  }
+  :is([data-slot='menu-separator'], [data-slot='select-separator']) {
+    @apply -mx-1 my-1 h-px bg-border;
+  }
+  [data-slot='menu-shortcut'] {
+    @apply ml-auto text-xs tracking-widest text-muted-foreground;
+  }
+
+  [data-slot='select-trigger'] {
+    @apply flex h-9 w-full cursor-default items-center justify-between gap-2 rounded-md border border-input bg-transparent px-2.5 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:bg-input/30;
+  }
+  [data-slot='select-value'] {
+    @apply truncate data-placeholder:text-muted-foreground;
+  }
+
+  /* ── Dialog / Alert dialog ────────────────────────────────────────────── */
+  :is([data-slot='dialog-backdrop'], [data-slot='alert-dialog-backdrop']) {
+    @apply fixed inset-0 bg-black/40 transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none;
+  }
+  :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+    @apply grid w-[calc(100vw-2rem)] max-w-md gap-5 rounded-[var(--r-panel)] border border-border bg-popover p-6 text-sm text-popover-foreground shadow-lg outline-none;
+  }
+  :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+    @apply text-base leading-none font-medium;
+  }
+  :is([data-slot='dialog-description'], [data-slot='alert-dialog-description']) {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* ── Drawer (side sheet) ──────────────────────────────────────────────── */
+  [data-slot='drawer-backdrop'] {
+    @apply bg-black/40;
+  }
+  [data-slot='drawer-content'] {
+    @apply flex flex-col bg-background text-foreground shadow-lg outline-none;
+  }
+  [data-slot='drawer-content']:is([data-side='left'], [data-side='right']) {
+    @apply h-full w-3/4 max-w-sm;
+  }
+  [data-slot='drawer-content'][data-side='left'] {
+    @apply border-r border-border;
+  }
+  [data-slot='drawer-content'][data-side='right'] {
+    @apply border-l border-border;
+  }
+  [data-slot='drawer-title'] {
+    @apply font-medium;
+  }
+  [data-slot='drawer-description'] {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* ── Tabs ─────────────────────────────────────────────────────────────── */
+  [data-slot='tabs'] {
+    @apply flex flex-col gap-2;
+  }
+  [data-slot='tabs-list'] {
+    @apply relative inline-flex w-fit items-center gap-0.5 rounded-[var(--r-control)] bg-muted p-[3px] text-muted-foreground;
+  }
+  [data-slot='tabs-tab'] {
+    @apply relative z-10 inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--r-token)] border border-transparent bg-transparent px-2.5 text-sm font-medium whitespace-nowrap transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 data-selected:text-foreground;
+  }
+  [data-slot='tabs-indicator'] {
+    @apply absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-[var(--r-token)] bg-background shadow-xs transition-[left,width] duration-200 ease-[var(--ease-out)] motion-reduce:transition-none dark:bg-input/30;
+  }
+  [data-slot='tabs-panel'] {
+    @apply outline-none;
+  }
+
+  /* ── Avatar / Separator / Progress / Scroll area ──────────────────────── */
+  [data-slot='avatar'] {
+    @apply relative inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--bg-raised)] text-[11px] font-medium text-[var(--text-secondary)] ring-1 ring-[var(--border-hairline)] select-none;
+  }
+  [data-slot='avatar-image'] {
+    @apply size-full object-cover;
+  }
+
+  [data-slot='separator'] {
+    @apply shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch;
+  }
+
+  [data-slot='progress-track'] {
+    @apply relative h-1.5 w-full overflow-hidden rounded-full bg-muted;
+  }
+  [data-slot='progress-indicator'] {
+    @apply absolute inset-y-0 start-0 w-(--progress-value) rounded-full bg-primary transition-[width] duration-300 ease-[var(--ease-out)];
+  }
+
+  [data-slot='scroll-area'] {
+    @apply relative overflow-hidden;
+  }
+  [data-slot='scroll-area-viewport'] {
+    @apply size-full rounded-[inherit] outline-none;
+  }
+  [data-slot='scroll-area-scrollbar'] {
+    @apply invisible flex p-px data-hovering:visible data-scrolling:visible data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5 data-[orientation=vertical]:flex-col;
+  }
+  [data-slot='scroll-area-thumb'] {
+    @apply relative flex-1 rounded-full bg-border data-dragging:bg-muted-foreground;
+  }
+
+  /* ── Toasts (bottom-right stack) ──────────────────────────────────────── */
+  [data-slot='toast-region'] {
+    @apply fixed right-4 bottom-4 z-50 m-0 h-(--toast-front-height) w-[min(356px,calc(100vw-2rem))] list-none p-0;
+  }
+  [data-slot='toast-region'][data-expanded] {
+    height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * 12px);
+  }
+  [data-slot='toast'] {
+    --y: calc(var(--toast-index) * -12px);
+    @apply absolute inset-x-0 bottom-0 flex items-center gap-3 overflow-hidden rounded-[var(--r-card)] border border-border bg-popover p-4 text-sm text-popover-foreground shadow-lg select-none;
+    z-index: calc(100 - var(--toast-index));
+    height: var(--toast-height);
+    translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
+    scale: calc(1 - var(--toast-index) * 0.05);
+    transition-property: translate, scale, opacity, height;
+    transition-duration: 400ms;
+    transition-timing-function: var(--ease-out);
+  }
+  [data-slot='toast']:not([data-front], [data-expanded]) {
+    height: var(--toast-front-height);
+  }
+  [data-slot='toast'][data-expanded] {
+    --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * 12px));
+    scale: 1;
+  }
+  [data-slot='toast']:is([data-swiping], [data-starting-style]) {
+    transition: none;
+  }
+  [data-slot='toast'][data-starting-style][data-front] {
+    --y: 100%;
+  }
+  [data-slot='toast']:is([data-starting-style]:not([data-front]), [data-ending-style]) {
+    opacity: 0;
+  }
+  [data-slot='toast'][data-type='error'] {
+    @apply border-[var(--status-danger)]/30;
+  }
+  [data-slot='toast-title'] {
+    @apply font-medium;
+  }
+  [data-slot='toast-description'] {
+    @apply text-muted-foreground;
+  }
+  [data-slot='toast-action'] {
+    @apply ml-auto h-7 px-2 text-xs;
+  }
+  [data-slot='toast'] [data-show] {
+    @apply hidden shrink-0 leading-none;
+  }
+  [data-slot='toast'][data-type='success'] [data-show='success'] {
+    @apply block text-[var(--status-used)];
+  }
+  [data-slot='toast'][data-type='error'] [data-show='error'] {
+    @apply block text-[var(--status-danger)];
+  }
+  [data-slot='toast'][data-type='warning'] [data-show='warning'] {
+    @apply block text-[var(--status-partly)];
+  }
+  [data-slot='toast'][data-type='info'] [data-show='info'] {
+    @apply block text-[var(--brand)];
+  }
+  [data-slot='toast'][data-type='loading'] [data-show='loading'] {
+    @apply block animate-spin text-muted-foreground;
+  }
+}

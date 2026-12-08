@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
-import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmCheckbox } from '@spartan-ng/helm/checkbox';
-import { HlmInput } from '@spartan-ng/helm/input';
-import { HlmLabel } from '@spartan-ng/helm/label';
-import { HlmSpinner } from '@spartan-ng/helm/spinner';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCheck } from '@ng-icons/lucide';
+import { Button } from '@ui-sdk/angular/button';
+import { Checkbox, CheckboxIndicator, type CheckedState } from '@ui-sdk/angular/checkbox';
+import { Input } from '@ui-sdk/angular/input';
+import { Label } from '@ui-sdk/angular/label';
+import { AppSpinner } from '../../ui/spinner';
 import { Api } from '../../core/api';
 import { loginRequest } from '../../core/api/generated/@angular/common.gen';
 import { serverErrors } from '../../core/forms';
@@ -18,15 +20,18 @@ import { AuthHeading, linkClass } from './auth-ui';
   imports: [
     FormField,
     RouterLink,
-    HlmButton,
-    HlmCheckbox,
-    HlmInput,
-    HlmLabel,
-    HlmSpinner,
+    Button,
+    Checkbox,
+    CheckboxIndicator,
+    NgIcon,
+    Input,
+    Label,
+    AppSpinner,
     AppField,
     AppFormErrors,
     AuthHeading,
   ],
+  providers: [provideIcons({ lucideCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="grid gap-6">
@@ -35,11 +40,11 @@ import { AuthHeading, linkClass } from './auth-ui';
       <form class="grid gap-4" (submit)="save($event)" novalidate>
         <app-form-errors [form]="form" />
         <app-field label="Email" for="email" [field]="form.email">
-          <input hlmInput id="email" type="email" autocomplete="email" [formField]="form.email" />
+          <input uiInput id="email" type="email" autocomplete="email" [formField]="form.email" />
         </app-field>
         <app-field label="Password" for="password" [field]="form.password">
           <input
-            hlmInput
+            uiInput
             id="password"
             type="password"
             autocomplete="current-password"
@@ -48,12 +53,15 @@ import { AuthHeading, linkClass } from './auth-ui';
         </app-field>
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <hlm-checkbox
-              inputId="remember"
+            <button
+              uiCheckbox
+              id="remember"
               [checked]="model().remember"
               (checkedChange)="setRemember($event)"
-            />
-            <label hlmLabel for="remember" class="text-sm font-normal">Remember me</label>
+            >
+              <ng-icon *uiCheckboxIndicator name="lucideCheck" size="12" strokeWidth="3" />
+            </button>
+            <label uiLabel for="remember" class="text-sm font-normal">Remember me</label>
           </div>
           <a
             routerLink="/forgot-password"
@@ -62,9 +70,9 @@ import { AuthHeading, linkClass } from './auth-ui';
             Forgot password?
           </a>
         </div>
-        <button hlmBtn type="submit" class="w-full" [disabled]="form().submitting()">
+        <button uiButton type="submit" class="w-full" [disabled]="form().submitting()">
           @if (form().submitting()) {
-            <hlm-spinner class="size-4" />
+            <app-spinner class="size-4" />
           }
           Log in
         </button>
@@ -95,7 +103,7 @@ export class LoginPage {
     required(path.password, { message: 'The password field is required.' });
   });
 
-  protected setRemember(checked: boolean | 'indeterminate'): void {
+  protected setRemember(checked: CheckedState): void {
     this.model.update((m) => ({ ...m, remember: checked === true }));
   }
 

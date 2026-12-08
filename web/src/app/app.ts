@@ -1,20 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HlmToaster } from '@spartan-ng/helm/sonner';
-import { Session } from './core/session';
+import { AppToaster } from './ui/toaster';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HlmToaster],
+  imports: [RouterOutlet, AppToaster],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <router-outlet />
-    <hlm-toaster [theme]="theme()" position="bottom-right" />
+    <app-toaster />
   `,
 })
-export class App {
-  private readonly session = inject(Session);
-  protected readonly theme = computed(
-    () => (this.session.preferences()?.theme ?? 'system') as 'light' | 'dark' | 'system',
-  );
-}
+export class App {}

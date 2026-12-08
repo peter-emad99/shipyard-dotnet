@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { email, form, FormField, required, submit } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
-import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmInput } from '@spartan-ng/helm/input';
-import { HlmSpinner } from '@spartan-ng/helm/spinner';
+import { Button } from '@ui-sdk/angular/button';
+import { Input } from '@ui-sdk/angular/input';
+import { AppSpinner } from '../../ui/spinner';
 import { Api } from '../../core/api';
 import { forgotPasswordRequest } from '../../core/api/generated/@angular/common.gen';
 import { serverErrors } from '../../core/forms';
@@ -12,16 +12,7 @@ import { AuthHeading, linkClass } from './auth-ui';
 
 @Component({
   selector: 'app-forgot-password-page',
-  imports: [
-    FormField,
-    RouterLink,
-    HlmButton,
-    HlmInput,
-    HlmSpinner,
-    AppField,
-    AppFormErrors,
-    AuthHeading,
-  ],
+  imports: [FormField, RouterLink, Button, Input, AppSpinner, AppField, AppFormErrors, AuthHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="grid gap-6">
@@ -41,11 +32,11 @@ import { AuthHeading, linkClass } from './auth-ui';
       <form class="grid gap-4" (submit)="save($event)" novalidate>
         <app-form-errors [form]="form" />
         <app-field label="Email" for="email" [field]="form.email">
-          <input hlmInput id="email" type="email" autocomplete="email" [formField]="form.email" />
+          <input uiInput id="email" type="email" autocomplete="email" [formField]="form.email" />
         </app-field>
-        <button hlmBtn type="submit" class="w-full" [disabled]="form().submitting()">
+        <button uiButton type="submit" class="w-full" [disabled]="form().submitting()">
           @if (form().submitting()) {
-            <hlm-spinner class="size-4" />
+            <app-spinner class="size-4" />
           }
           Send reset link
         </button>

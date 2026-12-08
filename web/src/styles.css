@@ -1,10 +1,14 @@
 /*
  * Shipyard design tokens, ported from the reference app (based on unslop by Damir Sokolovsky, CC BY 4.0)
- * with a .NET purple brand. Spartan's helm components read the shadcn-style variables bridged below.
+ * with a .NET purple brand. The ui-sdk parts are skinned in ui.css from the shadcn-style variables bridged below.
  */
+@import '@ui-sdk/core/layer.css';
 @import 'tailwindcss';
-@import '@spartan-ng/brain/hlm-tailwind-preset.css';
 @import '@fontsource-variable/instrument-sans';
+@import './ui.css';
+
+/* Theme service toggles .dark on <html> (light / dark / system). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-heading: var(--font-sans);

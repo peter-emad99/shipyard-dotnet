@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import type { FieldTree } from '@angular/forms/signals';
-import { HlmLabel } from '@spartan-ng/helm/label';
+import { Label } from '@ui-sdk/angular/label';
 
 /**
  * Label + control + error messages (reference: components/Field.tsx). Server errors show straight away,
@@ -8,12 +8,12 @@ import { HlmLabel } from '@spartan-ng/helm/label';
  */
 @Component({
   selector: 'app-field',
-  imports: [HlmLabel],
+  imports: [Label],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid gap-2' },
   template: `
     @if (label()) {
-      <label hlmLabel [attr.for]="for()" class="text-sm font-medium">{{ label() }}</label>
+      <label uiLabel [attr.for]="for()" class="text-sm font-medium">{{ label() }}</label>
     }
     <ng-content />
     @if (hint() && messages().length === 0) {

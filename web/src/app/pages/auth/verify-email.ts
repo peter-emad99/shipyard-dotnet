@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmSpinner } from '@spartan-ng/helm/spinner';
-import { toast } from '@spartan-ng/brain/sonner';
+import { Button } from '@ui-sdk/angular/button';
+import { AppSpinner } from '../../ui/spinner';
+import { toast } from '@ui-sdk/angular/toast';
 import { Api, errorMessage } from '../../core/api';
 import {
   confirmEmailRequest,
@@ -18,13 +18,13 @@ import { AuthHeading } from './auth-ui';
  */
 @Component({
   selector: 'app-verify-email-page',
-  imports: [RouterLink, HlmButton, HlmSpinner, AuthHeading],
+  imports: [RouterLink, Button, AppSpinner, AuthHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="grid gap-5">
       @if (confirming()) {
         <app-auth-heading title="Verifying your email…">Hold on a second.</app-auth-heading>
-        <div class="flex justify-center"><hlm-spinner class="size-5" /></div>
+        <div class="flex justify-center"><app-spinner class="size-5" /></div>
       } @else {
         <app-auth-heading title="Verify your email">
           We sent a verification link to
@@ -36,9 +36,9 @@ import { AuthHeading } from './auth-ui';
           <p class="text-sm text-[var(--status-danger)]" role="alert">{{ message }}</p>
         }
 
-        <button hlmBtn class="w-full" (click)="resend()" [disabled]="sending()">
+        <button uiButton class="w-full" (click)="resend()" [disabled]="sending()">
           @if (sending()) {
-            <hlm-spinner class="size-4" />
+            <app-spinner class="size-4" />
           }
           Resend verification email
         </button>

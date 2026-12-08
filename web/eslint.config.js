@@ -6,7 +6,7 @@ const angular = require('angular-eslint');
 
 module.exports = defineConfig([
   // Generated code: the OpenAPI client and the Spartan helm components (owned by their generators).
-  { ignores: ['src/app/core/api/generated/**', 'libs/**', 'dist/**', '.angular/**'] },
+  { ignores: ['src/app/core/api/generated/**', 'dist/**', '.angular/**'] },
   {
     files: ['**/*.ts'],
     extends: [

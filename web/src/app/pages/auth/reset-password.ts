@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
-import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmInput } from '@spartan-ng/helm/input';
-import { HlmSpinner } from '@spartan-ng/helm/spinner';
-import { toast } from '@spartan-ng/brain/sonner';
+import { Button } from '@ui-sdk/angular/button';
+import { Input } from '@ui-sdk/angular/input';
+import { AppSpinner } from '../../ui/spinner';
+import { toast } from '@ui-sdk/angular/toast';
 import { Api } from '../../core/api';
 import {
   checkResetTokenResource,
@@ -17,27 +17,18 @@ import { AuthHeading, linkClass } from './auth-ui';
 
 @Component({
   selector: 'app-reset-password-page',
-  imports: [
-    FormField,
-    RouterLink,
-    HlmButton,
-    HlmInput,
-    HlmSpinner,
-    AppField,
-    AppFormErrors,
-    AuthHeading,
-  ],
+  imports: [FormField, RouterLink, Button, Input, AppSpinner, AppField, AppFormErrors, AuthHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (check.isLoading()) {
-      <div class="flex justify-center py-8"><hlm-spinner class="size-5" /></div>
+      <div class="flex justify-center py-8"><app-spinner class="size-5" /></div>
     } @else if (!valid()) {
       <div class="grid gap-5">
         <app-auth-heading title="That reset link has expired">
           Reset links work once and only for a short while. Request a fresh one and use the newest
           email.
         </app-auth-heading>
-        <a hlmBtn routerLink="/forgot-password" class="w-full">Send a new link</a>
+        <a uiButton routerLink="/forgot-password" class="w-full">Send a new link</a>
       </div>
     } @else {
       <div class="grid gap-6">
@@ -49,7 +40,7 @@ import { AuthHeading, linkClass } from './auth-ui';
           <app-form-errors [form]="form" />
           <app-field label="New password" for="password" [field]="form.password">
             <input
-              hlmInput
+              uiInput
               id="password"
               type="password"
               autocomplete="new-password"
@@ -62,7 +53,7 @@ import { AuthHeading, linkClass } from './auth-ui';
             [field]="form.password_confirmation"
           >
             <input
-              hlmInput
+              uiInput
               id="password_confirmation"
               type="password"
               autocomplete="new-password"
@@ -70,9 +61,9 @@ import { AuthHeading, linkClass } from './auth-ui';
             />
           </app-field>
           <app-field [field]="form.email" />
-          <button hlmBtn type="submit" class="w-full" [disabled]="form().submitting()">
+          <button uiButton type="submit" class="w-full" [disabled]="form().submitting()">
             @if (form().submitting()) {
-              <hlm-spinner class="size-4" />
+              <app-spinner class="size-4" />
             }
             Reset password
           </button>
