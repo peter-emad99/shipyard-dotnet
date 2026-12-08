@@ -1,0 +1,15 @@
+<MailLayout>
+    <h1 style="font-size: 20px; margin: 0 0 12px;">Tasks due tomorrow</h1>
+    <p style="line-height: 1.6; color: #334155;">Hi @Mail.UserName, you have @Mail.Tasks.Count task(s) due tomorrow:</p>
+    <ul style="line-height: 1.7; color: #334155;">
+        @foreach (var task in Mail.Tasks)
+        {
+            <li><strong>@task.Title</strong> (@task.Priority.ToString().ToLowerInvariant())</li>
+        }
+    </ul>
+    <MailButton Href="@Mail.TasksUrl">View My Tasks</MailButton>
+</MailLayout>
+
+@code {
+    [Parameter, EditorRequired] public DueSoonMail Mail { get; set; } = default!;
+}

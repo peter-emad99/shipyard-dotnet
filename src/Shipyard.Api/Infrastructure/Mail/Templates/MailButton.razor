@@ -1,0 +1,8 @@
+<p style="margin-top: 24px;">
+    <a href="@Href" style="display: inline-block; background: #512bd4; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 500;">@ChildContent</a>
+</p>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

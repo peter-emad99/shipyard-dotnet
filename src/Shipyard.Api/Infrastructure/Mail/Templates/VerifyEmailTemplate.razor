@@ -1,0 +1,10 @@
+<MailLayout>
+    <h1 style="font-size: 20px; margin: 0 0 12px;">Verify your email address</h1>
+    <p style="line-height: 1.6; color: #334155;">Hi @Mail.UserName, click the button below to verify your email address.</p>
+    <MailButton Href="@Mail.VerifyUrl">Verify Email Address</MailButton>
+    <p style="line-height: 1.6; color: #64748b; font-size: 13px;">If you did not create an account, no further action is required.</p>
+</MailLayout>
+
+@code {
+    [Parameter, EditorRequired] public VerifyEmailMail Mail { get; set; } = default!;
+}

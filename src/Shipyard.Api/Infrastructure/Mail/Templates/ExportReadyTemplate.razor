@@ -1,0 +1,8 @@
+<MailLayout>
+    <h1 style="font-size: 20px; margin: 0 0 12px;">Your export is ready</h1>
+    <p style="line-height: 1.6; color: #334155;">The CSV export of <strong>@Mail.ProjectName</strong> (@Mail.RowCount task(s)) is attached to this email.</p>
+</MailLayout>
+
+@code {
+    [Parameter, EditorRequired] public ExportReadyMail Mail { get; set; } = default!;
+}

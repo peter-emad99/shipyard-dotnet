@@ -1,0 +1,14 @@
+<MailLayout>
+    <h1 style="font-size: 20px; margin: 0 0 12px;">A few tips, @Mail.UserName</h1>
+    <p style="line-height: 1.6; color: #334155;">You haven't created a task yet. Here's how to get going:</p>
+    <ul style="line-height: 1.7; color: #334155;">
+        <li>Create a project and invite a teammate as an editor.</li>
+        <li>Add tasks with due dates so reminders reach you the day before.</li>
+        <li>Move a task to <strong>In review</strong> to collect approvals.</li>
+    </ul>
+    <MailButton Href="@Mail.ProjectsUrl">Go to Projects</MailButton>
+</MailLayout>
+
+@code {
+    [Parameter, EditorRequired] public GettingStartedTipsMail Mail { get; set; } = default!;
+}

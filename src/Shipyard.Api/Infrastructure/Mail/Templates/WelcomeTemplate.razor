@@ -1,0 +1,9 @@
+<MailLayout>
+    <h1 style="font-size: 22px; margin: 0 0 12px;">Welcome to Shipyard, @Mail.UserName!</h1>
+    <p style="line-height: 1.6; color: #334155;">Your workspace is ready. Create your first project, invite teammates, and move a task to review to see the approval flow.</p>
+    <MailButton Href="@Mail.DashboardUrl">Open Dashboard</MailButton>
+</MailLayout>
+
+@code {
+    [Parameter, EditorRequired] public WelcomeMail Mail { get; set; } = default!;
+}

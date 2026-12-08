@@ -1,0 +1,10 @@
+<MailLayout>
+    <h1 style="font-size: 20px; margin: 0 0 12px;">Your review is needed</h1>
+    <p style="line-height: 1.6; color: #334155;"><strong>@Mail.TaskTitle</strong> in @Mail.ProjectName is ready for review.</p>
+    <MailButton Href="@Mail.ApproveUrl">Approve</MailButton>
+    <p style="line-height: 1.6; color: #334155;">Need changes instead? <a href="@Mail.TaskUrl">Open the task</a> and request them there. The approve link expires in 3 days.</p>
+</MailLayout>
+
+@code {
+    [Parameter, EditorRequired] public ReviewRequestedMail Mail { get; set; } = default!;
+}

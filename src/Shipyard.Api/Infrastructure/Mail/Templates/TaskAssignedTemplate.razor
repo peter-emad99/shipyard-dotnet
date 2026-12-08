@@ -1,0 +1,9 @@
+<MailLayout>
+    <h1 style="font-size: 20px; margin: 0 0 12px;">You've been assigned a task</h1>
+    <p style="line-height: 1.6; color: #334155;"><strong>@Mail.AssignedBy</strong> assigned you <strong>@Mail.TaskTitle</strong> in @Mail.ProjectName.</p>
+    <MailButton Href="@Mail.TaskUrl">View Task</MailButton>
+</MailLayout>
+
+@code {
+    [Parameter, EditorRequired] public TaskAssignedMail Mail { get; set; } = default!;
+}

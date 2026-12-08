@@ -1,0 +1,9 @@
+@* Shared wrapper for every email (Blade: a mail layout with @yield('content')). *@
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f172a; max-width: 560px; margin: 0 auto; padding: 24px;">
+    @ChildContent
+    <p style="margin-top: 32px; font-size: 12px; color: #64748b;">Shipyard · a team task tracker built with ASP.NET Core and Angular</p>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}
