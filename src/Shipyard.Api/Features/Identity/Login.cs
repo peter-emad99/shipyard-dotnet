@@ -23,7 +23,7 @@ public static class Login
     public static void Map(RouteGroupBuilder group) =>
         group.MapPost("/login", Handle).Validate<Request>().AllowAnonymous().WithName("Login");
 
-    public static async Task<IResult> Handle(
+    public static async Task<Ok<UserSummary>> Handle(
         Request request,
         HttpContext http,
         SignInManager<User> signIn,
@@ -63,7 +63,7 @@ public static class Logout
     public static void Map(RouteGroupBuilder group) =>
         group.MapPost("/logout", Handle).RequireAuthorization(Policies.Session).WithName("Logout");
 
-    public static async Task<IResult> Handle(HttpContext http, SignInManager<User> signIn)
+    public static async Task<NoContent> Handle(HttpContext http, SignInManager<User> signIn)
     {
         await signIn.SignOutAsync();
         http.User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity());

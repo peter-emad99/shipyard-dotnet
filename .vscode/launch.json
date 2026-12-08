@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Aspire: run everything (AppHost)",
+      "type": "aspire",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/Shipyard.AppHost/Shipyard.AppHost.csproj"
+    },
+    {
+      "name": "API only (needs Postgres + Redis running)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build api",
+      "program": "${workspaceFolder}/src/Shipyard.Api/bin/Debug/net10.0/Shipyard.Api.dll",
+      "cwd": "${workspaceFolder}/src/Shipyard.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5280"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/scalar"
+      },
+      "stopAtEntry": false
+    },
+    {
+      "name": "CLI: tasks:overdue",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build api",
+      "program": "${workspaceFolder}/src/Shipyard.Api/bin/Debug/net10.0/Shipyard.Api.dll",
+      "args": ["tasks:overdue"],
+      "cwd": "${workspaceFolder}/src/Shipyard.Api",
+      "env": { "DOTNET_ENVIRONMENT": "Development" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Attach to process",
+      "type": "coreclr",
+      "request": "attach"
+    }
+  ]
+}

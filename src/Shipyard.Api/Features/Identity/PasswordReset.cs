@@ -27,7 +27,7 @@ public static class ForgotPassword
             .RequireRateLimiting(RateLimits.PasswordReset)
             .WithName("ForgotPassword");
 
-    public static async Task<IResult> Handle(Request request, UserManager<User> users, IMailer mailer, AppUrls urls, CancellationToken ct)
+    public static async Task<Ok<MessageResponse>> Handle(Request request, UserManager<User> users, IMailer mailer, AppUrls urls, CancellationToken ct)
     {
         var email = request.Email.Trim().ToLowerInvariant();
         var user = await users.FindByEmailAsync(email);
@@ -80,7 +80,7 @@ public static class ResetPassword
         return new CheckResponse(normalized, valid);
     }
 
-    public static async Task<IResult> Handle(Request request, HttpContext http, UserManager<User> users, SignInManager<User> signIn)
+    public static async Task<Ok<MessageResponse>> Handle(Request request, HttpContext http, UserManager<User> users, SignInManager<User> signIn)
     {
         var user = await users.FindByEmailAsync(request.Email.Trim().ToLowerInvariant());
         var token = Decode(request.Token);

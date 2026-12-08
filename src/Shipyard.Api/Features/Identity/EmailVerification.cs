@@ -31,7 +31,7 @@ public static class EmailVerification
             .WithName("ConfirmEmail");
     }
 
-    public static async Task<IResult> Resend(CurrentUser current, Sender sender, CancellationToken ct)
+    public static async Task<Ok<MessageResponse>> Resend(CurrentUser current, Sender sender, CancellationToken ct)
     {
         var user = await current.GetAsync(ct);
         if (user.IsVerified)
@@ -43,7 +43,7 @@ public static class EmailVerification
         return TypedResults.Ok(new MessageResponse("A fresh verification link has been sent to your email address."));
     }
 
-    public static async Task<IResult> Confirm(long id, ConfirmRequest request, CurrentUser current, UserManager<User> users, TimeProvider clock, CancellationToken ct)
+    public static async Task<Ok<MessageResponse>> Confirm(long id, ConfirmRequest request, CurrentUser current, UserManager<User> users, TimeProvider clock, CancellationToken ct)
     {
         var user = await current.GetAsync(ct);
         if (user.Id != id)

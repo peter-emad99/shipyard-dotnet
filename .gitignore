@@ -23,4 +23,5 @@ web/coverage/
 *.env
 !.env.example
 appsettings.Local.json
-storage/
+# Local disk for uploads (anchored: a bare "storage/" would also match Infrastructure/Storage on macOS)
+/src/Shipyard.Api/storage/

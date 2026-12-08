@@ -6,11 +6,31 @@ namespace Shipyard.Api.Infrastructure;
 public static class OpenApiSetup
 {
     /// <summary>
-    /// Built-in OpenAPI document (Microsoft.AspNetCore.OpenApi) at /openapi/shipyard.json, browsable with Scalar at /scalar.
+    /// Built-in OpenAPI document (Microsoft.AspNetCore.OpenApi) at /openapi/v1.json, browsable with Scalar at /scalar.
     /// The build also writes it to web/openapi/shipyard.json for the Angular client generator.
     /// </summary>
     public static OpenApiOptions AddShipyardOpenApi(this OpenApiOptions options)
     {
+        // Slices nest their records (Register.Request, GetSession.Response), so prefix the outer class to keep
+        // schema names unique: RegisterRequest, GetSessionResponse. Optional<T> is inlined as T (see below).
+        options.CreateSchemaReferenceId = info =>
+        {
+            var type = info.Type;
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Optional<>))
+            {
+                return null;
+            }
+
+            var id = OpenApiOptions.CreateDefaultSchemaReferenceId(info);
+            if (id is null || type.DeclaringType is not { } outer)
+            {
+                return id;
+            }
+
+            // "GetSessionResponse" would clash with the client generator's own operation type names.
+            return outer.Name + (id == "Response" ? "Result" : id);
+        };
+
         options.AddDocumentTransformer((document, _, _) =>
         {
             document.Info = new OpenApiInfo

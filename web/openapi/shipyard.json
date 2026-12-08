@@ -19,7 +19,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/GetSessionResult"
                 }
               }
             }
@@ -37,13 +37,23 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Request"
+                "$ref": "#/components/schemas/RegisterRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSummary"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
@@ -67,13 +77,23 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Request"
+                "$ref": "#/components/schemas/LoginRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSummary"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
@@ -94,8 +114,8 @@
         ],
         "operationId": "Logout",
         "responses": {
-          "200": {
-            "description": "OK"
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -110,13 +130,23 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Request"
+                "$ref": "#/components/schemas/ForgotPasswordRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
@@ -159,7 +189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CheckResponse"
+                  "$ref": "#/components/schemas/ResetPasswordCheckResponse"
                 }
               }
             }
@@ -177,13 +207,23 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Request"
+                "$ref": "#/components/schemas/ResetPasswordRequest"
               }
             }
           },
           "required": true
         },
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable Entity",
             "content": {
@@ -205,7 +245,14 @@
         "operationId": "ResendVerificationEmail",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -222,7 +269,6 @@
             "in": "path",
             "required": true,
             "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)$",
               "type": "integer",
               "format": "int64"
             }
@@ -232,7 +278,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ConfirmRequest"
+                "$ref": "#/components/schemas/EmailVerificationConfirmRequest"
               }
             }
           },
@@ -240,7 +286,14 @@
         },
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -257,7 +310,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/ProfileResult"
                 }
               }
             }
@@ -273,12 +326,12 @@
           "content": {
             "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateRequest"
+                "$ref": "#/components/schemas/ProfileUpdateRequest"
               }
             },
             "application/x-www-form-urlencoded": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateRequest"
+                "$ref": "#/components/schemas/ProfileUpdateRequest"
               }
             }
           },
@@ -316,7 +369,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DeleteRequest"
+                "$ref": "#/components/schemas/ProfileDeleteRequest"
               }
             }
           },
@@ -349,7 +402,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Request"
+                "$ref": "#/components/schemas/ChangePasswordRequest"
               }
             }
           },
@@ -389,7 +442,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Request"
+                "$ref": "#/components/schemas/LogoutOtherSessionsRequest"
               }
             }
           },
@@ -429,7 +482,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Request"
+                "$ref": "#/components/schemas/UpdatePreferencesRequest"
               }
             }
           },
@@ -471,7 +524,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/IssuedToken"
+                  "$ref": "#/components/schemas/ApiTokenEndpointsIssuedToken"
                 }
               }
             }
@@ -500,7 +553,63 @@
   },
   "components": {
     "schemas": {
-      "AuthState": {
+      "ApiTokenEndpointsIssuedToken": {
+        "required": [
+          "token",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ChangePasswordRequest": {
+        "required": [
+          "current_password",
+          "password",
+          "password_confirmation"
+        ],
+        "type": "object",
+        "properties": {
+          "current_password": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "password_confirmation": {
+            "type": "string"
+          }
+        }
+      },
+      "EmailVerificationConfirmRequest": {
+        "required": [
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "ForgotPasswordRequest": {
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        }
+      },
+      "GetSessionAuthState": {
         "required": [
           "user",
           "is_admin",
@@ -537,40 +646,37 @@
           }
         }
       },
-      "CheckResponse": {
+      "GetSessionResult": {
         "required": [
-          "email",
-          "valid"
+          "name",
+          "auth",
+          "features",
+          "unread",
+          "project_colors"
         ],
         "type": "object",
         "properties": {
-          "email": {
+          "name": {
             "type": "string"
           },
-          "valid": {
-            "type": "boolean"
-          }
-        }
-      },
-      "ConfirmRequest": {
-        "required": [
-          "token"
-        ],
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string"
-          }
-        }
-      },
-      "DeleteRequest": {
-        "required": [
-          "current_password"
-        ],
-        "type": "object",
-        "properties": {
-          "current_password": {
-            "type": "string"
+          "auth": {
+            "$ref": "#/components/schemas/GetSessionAuthState"
+          },
+          "features": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          },
+          "unread": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "project_colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -590,11 +696,9 @@
             ]
           },
           "status": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "null",
-              "integer",
-              "string"
+              "integer"
             ],
             "format": "int32"
           },
@@ -628,17 +732,32 @@
         ],
         "format": "binary"
       },
-      "IssuedToken": {
+      "LoginRequest": {
         "required": [
-          "token",
-          "message"
+          "email",
+          "password",
+          "remember"
         ],
         "type": "object",
         "properties": {
-          "token": {
+          "email": {
             "type": "string"
           },
-          "message": {
+          "password": {
+            "type": "string"
+          },
+          "remember": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LogoutOtherSessionsRequest": {
+        "required": [
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "password": {
             "type": "string"
           }
         }
@@ -654,7 +773,67 @@
           }
         }
       },
-      "Request": {
+      "ProfileDeleteRequest": {
+        "required": [
+          "current_password"
+        ],
+        "type": "object",
+        "properties": {
+          "current_password": {
+            "type": "string"
+          }
+        }
+      },
+      "ProfileResult": {
+        "required": [
+          "profile",
+          "has_api_token",
+          "must_verify",
+          "preferences"
+        ],
+        "type": "object",
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/UserSummary"
+          },
+          "has_api_token": {
+            "type": "boolean"
+          },
+          "must_verify": {
+            "type": "boolean"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/UserPreferences"
+          }
+        }
+      },
+      "ProfileUpdateRequest": {
+        "required": [
+          "name",
+          "email",
+          "avatar"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "avatar": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/IFormFile"
+              }
+            ]
+          }
+        }
+      },
+      "RegisterRequest": {
         "required": [
           "name",
           "email",
@@ -681,67 +860,60 @@
           }
         }
       },
-      "Response": {
+      "ResetPasswordCheckResponse": {
         "required": [
-          "name",
-          "auth",
-          "features",
-          "unread",
-          "project_colors"
+          "email",
+          "valid"
         ],
         "type": "object",
         "properties": {
-          "name": {
+          "email": {
             "type": "string"
           },
-          "auth": {
-            "$ref": "#/components/schemas/AuthState"
-          },
-          "features": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "boolean"
-            }
-          },
-          "unread": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "project_colors": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "valid": {
+            "type": "boolean"
           }
         }
       },
-      "UpdateRequest": {
+      "ResetPasswordRequest": {
         "required": [
-          "name",
+          "token",
           "email",
-          "avatar"
+          "password",
+          "password_confirmation"
         ],
         "type": "object",
         "properties": {
-          "name": {
+          "token": {
             "type": "string"
           },
           "email": {
             "type": "string"
           },
-          "avatar": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/IFormFile"
-              }
-            ]
+          "password": {
+            "type": "string"
+          },
+          "password_confirmation": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdatePreferencesRequest": {
+        "required": [
+          "theme",
+          "digest",
+          "learning_mode"
+        ],
+        "type": "object",
+        "properties": {
+          "theme": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "boolean"
+          },
+          "learning_mode": {
+            "type": "boolean"
           }
         }
       },
@@ -769,11 +941,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
+            "type": "integer",
             "format": "int64"
           },
           "name": {

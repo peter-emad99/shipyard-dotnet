@@ -39,31 +39,31 @@ they are **not** ported:
 
 ## Auth & account
 
-- [ ] Register (`POST /register`, throttle 10/min) — name ≤120, unique lowercase email, password min 8 with letters+numbers, confirmed, terms accepted; logs in, sends verification email, redirects to dashboard
-- [ ] Login (`POST /login`) — lowercase email, remember me, 5 failed attempts per email+IP per minute → error on `email` field with seconds
-- [ ] Logout (`POST /logout`)
-- [ ] Forgot password (`POST /forgot-password`, throttle 3/min) — always shows the same status message
-- [ ] Reset password page (`GET /reset-password/{token}?email=`) shows whether the token is valid
-- [ ] Reset password (`POST /reset-password`) — logs in and goes to dashboard
-- [ ] Email verification notice page (`GET /verify-email`), resend (`POST /verify-email`, 6/min), verify link (`GET /verify-email/{id}/{hash}`, 6/min) with invalid/expired message
-- [ ] `verified` middleware: workspace routes require a verified email
+- [x] Register (`POST /register`, throttle 10/min) — name ≤120, unique lowercase email, password min 8 with letters+numbers, confirmed, terms accepted; logs in, sends verification email, redirects to dashboard
+- [x] Login (`POST /login`) — lowercase email, remember me, 5 failed attempts per email+IP per minute → error on `email` field with seconds
+- [x] Logout (`POST /logout`)
+- [x] Forgot password (`POST /forgot-password`, throttle 3/min) — always shows the same status message
+- [x] Reset password page (`GET /reset-password/{token}?email=`) shows whether the token is valid
+- [x] Reset password (`POST /reset-password`) — logs in and goes to dashboard
+- [x] Email verification notice page (`GET /verify-email`), resend (`POST /verify-email`, 6/min), verify link (`GET /verify-email/{id}/{hash}`, 6/min) with invalid/expired message
+- [x] `verified` middleware: workspace routes require a verified email
 - [ ] Profile page (`GET /profile`) — summary, has_api_token, must_verify, preferences
 - [ ] Update profile (`POST /profile`) — name, email (unique ignoring self; change clears verification and re-sends link), avatar image ≤2 MB stored on public disk, old avatar deleted
-- [ ] Delete account (`DELETE /profile`) — requires current password, logs out
-- [ ] Change password (`PUT /password`) — current password, new password rules, confirmed
-- [ ] Log out other sessions (`DELETE /other-sessions`) — requires current password
-- [ ] Preferences (`PATCH /preferences`) — partial: theme in system/light/dark, digest, learning_mode
-- [ ] Personal API token: issue (`POST /api-token`, 5/min; shows plain `shp_…` token once), revoke (`DELETE /api-token`); stored as SHA-256 hex (64 chars)
-- [ ] Guest-only pages redirect authenticated users; auth pages redirect guests to login
+- [x] Delete account (`DELETE /profile`) — requires current password, logs out
+- [x] Change password (`PUT /password`) — current password, new password rules, confirmed
+- [x] Log out other sessions (`DELETE /other-sessions`) — requires current password
+- [x] Preferences (`PATCH /preferences`) — partial: theme in system/light/dark, digest, learning_mode
+- [x] Personal API token: issue (`POST /api-token`, 5/min; shows plain `shp_…` token once), revoke (`DELETE /api-token`); stored as SHA-256 hex (64 chars)
+- [x] Guest-only pages redirect authenticated users; auth pages redirect guests to login
 
 ## Shared page data (Inertia shared props → `/api/session`)
 
-- [ ] `name`, `auth.user` (summary), `auth.is_admin`, `auth.verified`, `auth.preferences`
+- [x] `name`, `auth.user` (summary), `auth.is_admin`, `auth.verified`, `auth.preferences`
 - [ ] `features` (maintenance_banner global; kanban_board + dashboard_insights per user), refreshed on every page load
 - [ ] `unread` inbox count, live over the user channel
-- [ ] `project_colors` (validation list)
-- [ ] `recent_projects` (last 4 visited) — kept per user in browser storage instead of the server session (SPA)
-- [ ] Theme applied from preferences (system/light/dark)
+- [x] `project_colors` (validation list)
+- [~] `recent_projects` (last 4 visited) — kept per user in browser storage instead of the server session (SPA)
+- [x] Theme applied from preferences (system/light/dark)
 
 ## Projects
 
@@ -219,7 +219,7 @@ they are **not** ported:
 - [ ] Welcome (`/`)
 - [ ] About (`/about`)
 - [ ] Error page (404/403/500) and Errors/ProjectArchived (423), Errors/TooManyAttempts (429)
-- [ ] Guest layout: login, register, forgot password, reset password, verify email
+- [x] Guest layout: login, register, forgot password, reset password, verify email
 - [ ] App layout: inset sidebar (collapsible, ⌘B), mobile sheet, workspace nav, admin nav, recent projects, user card, unread badge, maintenance banner, toasts
 - [ ] Dashboard
 - [ ] Projects index (search debounce, archived toggle, new project dialog)
@@ -235,15 +235,15 @@ they are **not** ported:
 
 ## Seed data
 
-- [ ] Test User (admin) `test@example.com`, Abigail, James, 5 random teammates; password `password`
-- [ ] Website relaunch (6 named tasks with comments + checklists, 18 open + 20 done generated tasks, 14 days of snapshots)
-- [ ] Mobile app (4 tasks), Infrastructure (3 tasks)
-- [ ] Welcome inbox item for Test User
+- [x] Test User (admin) `test@example.com`, Abigail, James, 5 random teammates; password `password`
+- [x] Website relaunch (6 named tasks with comments + checklists, 18 open + 20 done generated tasks, 14 days of snapshots)
+- [x] Mobile app (4 tasks), Infrastructure (3 tasks)
+- [x] Welcome inbox item for Test User
 
 ## Tests (mirroring `tests/feature`)
 
-- [ ] Auth: register → verify mail queued → logout → wrong password error → login
-- [ ] Preferences + API token issue/revoke
+- [x] Auth: register → verify mail queued → logout → wrong password error → login
+- [x] Preferences + API token issue/revoke
 - [ ] Bearer API: 401, me, tasks, completion
 - [ ] Projects CRUD, members, viewer 403, archive 423, restore, streamed JSON
 - [ ] Tasks: partial patch, checklist validation, duplicate, comments, idempotent likes, EICAR attachment, download, kanban gate

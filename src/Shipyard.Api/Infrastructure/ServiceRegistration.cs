@@ -127,6 +127,8 @@ public static class ServiceRegistration
         options.DictionaryKeyPolicy = null;
         options.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower));
         options.DefaultIgnoreCondition = JsonIgnoreCondition.Never;
+        // Numbers are numbers (the Web defaults also accept "5", which makes OpenAPI type them as number | string).
+        options.NumberHandling = JsonNumberHandling.Strict;
     }
 
     private static JsonSerializerOptions CreateJsonOptions()
@@ -271,10 +273,17 @@ public static class ServiceRegistration
 
     private static void AddStorage(IServiceCollection services, IConfiguration config)
     {
-        if (config.GetValue("Storage:Driver", "s3") == "memory")
+        var driver = config.GetValue("Storage:Driver", "local");
+        if (driver == "memory")
         {
             services.AddSingleton<InMemoryFileStorage>();
             services.AddSingleton<IFileStorage>(sp => sp.GetRequiredService<InMemoryFileStorage>());
+            return;
+        }
+
+        if (driver == "local")
+        {
+            services.AddSingleton<IFileStorage, LocalFileStorage>();
             return;
         }
 

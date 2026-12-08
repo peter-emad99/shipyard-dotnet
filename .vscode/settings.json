@@ -1,0 +1,7 @@
+{
+  "dotnet.defaultSolution": "Shipyard.slnx",
+  "editor.formatOnSave": true,
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[html]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "files.exclude": { "**/bin": true, "**/obj": true }
+}

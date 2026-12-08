@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build api",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/src/Shipyard.Api/Shipyard.Api.csproj", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "test api",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "--project", "${workspaceFolder}/tests/Shipyard.Api.Tests"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "aspire run",
+      "type": "shell",
+      "command": "aspire run",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "web: test",
+      "type": "npm",
+      "script": "test",
+      "path": "web",
+      "problemMatcher": []
+    },
+    {
+      "label": "web: regenerate API client",
+      "type": "shell",
+      "command": "dotnet build src/Shipyard.Api && npm --prefix web run api:generate",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "ef: add migration",
+      "type": "shell",
+      "command": "dotnet ef migrations add ${input:migrationName} --project src/Shipyard.Api -o Infrastructure/Persistence/Migrations",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [{ "id": "migrationName", "type": "promptString", "description": "Migration name" }]
+}

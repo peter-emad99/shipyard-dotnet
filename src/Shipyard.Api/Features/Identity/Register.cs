@@ -39,7 +39,7 @@ public static class Register
             .RequireRateLimiting(RateLimits.Register)
             .WithName("Register");
 
-    public static async Task<IResult> Handle(
+    public static async Task<Created<UserSummary>> Handle(
         Request request,
         HttpContext http,
         UserManager<User> users,
